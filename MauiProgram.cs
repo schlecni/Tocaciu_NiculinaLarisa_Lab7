@@ -1,4 +1,5 @@
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
 
 namespace Tocaciu_NiculinaLarisa_Lab7
 {
@@ -9,6 +10,7 @@ namespace Tocaciu_NiculinaLarisa_Lab7
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

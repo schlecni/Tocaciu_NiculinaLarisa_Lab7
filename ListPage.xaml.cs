@@ -37,6 +37,13 @@ public partial class ListPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        var items = await App.Database.GetShopsAsync();
+
+        ShopPicker.ItemsSource = (System.Collections.IList)items;
+
+        ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
+
         var shopl = (ShopList)BindingContext;
         listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
     }
