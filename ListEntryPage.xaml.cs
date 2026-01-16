@@ -1,34 +1,38 @@
-﻿using Tocaciu_NiculinaLarisa_Lab7.Models;
 using Microsoft.Maui.Controls;
-namespace Tocaciu_NiculinaLarisa_Lab7;
+using Tocaciu_NiculinaLarisa_Lab7.Models;
 
-public partial class ListEntryPage : ContentPage
+namespace Tocaciu_NiculinaLarisa_Lab7
 {
-	public ListEntryPage()
-	{
-		InitializeComponent();
-	}
-
-    protected override async void OnAppearing()
+    public partial class ListEntryPage : ContentPage
     {
-        base.OnAppearing();
-        listView.ItemsSource = await App.Database.GetShopListsAsync();
-    }
-    async void OnShopListAddedClicked(object sender, EventArgs e)
-    {
-        await Navigation.PushAsync(new ListPage
+        public ListEntryPage()
         {
-            BindingContext = new ShopList()
-        });
-    }
-    async void OnListViewItemSelected(object sender, SelectedItemChangedEventArgs e)
-    {
-        if (e.SelectedItem != null)
+            InitializeComponent();
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            listView.ItemsSource = await App.Database.GetShopListsAsync();
+        }
+
+        async void OnShopListAddedClicked(object sender, EventArgs e)
         {
             await Navigation.PushAsync(new ListPage
             {
-                BindingContext = e.SelectedItem as ShopList
+                BindingContext = new ShopList()
             });
+        }
+
+        async void OnListViewItemSelected(object sender, SelectedItemChangedEventArgs e)
+        {
+            if (e.SelectedItem != null)
+            {
+                await Navigation.PushAsync(new ListPage
+                {
+                    BindingContext = e.SelectedItem as ShopList
+                });
+            }
         }
     }
 }

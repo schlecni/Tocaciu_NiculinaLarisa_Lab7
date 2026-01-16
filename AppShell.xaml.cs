@@ -1,4 +1,4 @@
-﻿namespace Tocaciu_NiculinaLarisa_Lab7
+namespace Tocaciu_NiculinaLarisa_Lab7
 {
     public partial class AppShell : Shell
     {

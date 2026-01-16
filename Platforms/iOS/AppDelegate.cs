@@ -1,4 +1,4 @@
-﻿using Foundation;
+using Foundation;
 
 namespace Tocaciu_NiculinaLarisa_Lab7
 {

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tocaciu_NiculinaLarisa_Lab7.ProductPage"
+             Title="ProductPage">
+    <ContentPage.Content>
+        <StackLayout Margin="20">
+            <Editor Placeholder="Enter product name"
+                    Text="{Binding Description}"
+                    HeightRequest="50" />
+
+            <Grid Margin="0,20,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Text="Save Product"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        MaximumWidthRequest="200"
+                        Clicked="OnSaveButtonClicked" />
+
+                <Button Text="Delete Product"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        MaximumWidthRequest="200"
+                        Clicked="OnDeleteButtonClicked" />
+
+                <ListView x:Name="listView"
+                          Grid.Row="1"
+                          Grid.Column="0"
+                          Grid.ColumnSpan="2"
+                          IsRefreshing="True"
+                          Margin="0,10,0,10">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextCell Text="{Binding Description}" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Button Text="Add to Shop List"
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        MaximumWidthRequest="200"
+                        Clicked="OnAddButtonClicked" />
+            </Grid>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
